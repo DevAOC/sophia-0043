@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="../app.css" />
+    <link rel="stylesheet" href="about-us.css" />
+    <script src="../app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header role="banner">
+      <a
+        href="../homepage/homepage.html"
+        aria-label="Bloom Valley Nursery — go to home"
+      >
+        <img src="../assets/images/logo.png" alt="Bloom Valley Nursery logo" />
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="../homepage/homepage.html">Home</a></li>
+          <li><a href="../gallery/gallery.html">Gallery</a></li>
+          <li><a href="about-us.html" aria-current="page">About us</a></li>
+          <li><a href="../custom/custom.html">Community</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section aria-labelledby="about-heading">
+        <h1 id="about-heading">About Bloom Valley Nursery</h1>
+        <p>
+          Bloom Valley Nursery is a family-owned garden shop dedicated to
+          helping our community grow. From easy-care houseplants and trailing
+          succulents to shade trees, fruit trees, potting soil, and garden
+          accessories, we carefully select every item in our shop for quality
+          and longevity.
+        </p>
+        <p>
+          Our team is made up of lifelong gardeners who love sharing what
+          they've learned. Whether you're picking out your very first plant or
+          planning a backyard orchard, we're here to offer honest advice,
+          healthy plants, and friendly service every step of the way.
+        </p>
+      </section>
+
+      <section aria-labelledby="hours-heading">
+        <h2 id="hours-heading">Business Hours</h2>
+        <ul>
+          <li>Monday - Friday: 9:00 AM - 6:00 PM</li>
+          <li>Saturday - Sunday: 10:00 AM - 5:00 PM</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="feedback-heading">
+        <h2 id="feedback-heading">Customer Feedback</h2>
+        <p id="feedback-form-description">
+          We'd love to hear about your experience with Bloom Valley Nursery.
+          Share your thoughts using the form below.
+        </p>
+        <form
+          name="feedback-form"
+          method="post"
+          action="#"
+          aria-labelledby="feedback-heading"
+          aria-describedby="feedback-form-description"
+        >
+          <div>
+            <label for="feedback-name">Name</label>
+            <input
+              type="text"
+              id="feedback-name"
+              name="name"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="feedback-email">Email</label>
+            <input
+              type="email"
+              id="feedback-email"
+              name="email"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="feedback-subject">Subject</label>
+            <input type="text" id="feedback-subject" name="subject" />
+          </div>
+
+          <fieldset>
+            <legend>How would you rate your experience?</legend>
+            <div class="choices">
+              <div>
+                <input
+                  type="radio"
+                  id="rating-excellent"
+                  name="rating"
+                  value="excellent"
+                />
+                <label for="rating-excellent">Excellent</label>
+              </div>
+              <div>
+                <input
+                  type="radio"
+                  id="rating-good"
+                  name="rating"
+                  value="good"
+                />
+                <label for="rating-good">Good</label>
+              </div>
+              <div>
+                <input
+                  type="radio"
+                  id="rating-fair"
+                  name="rating"
+                  value="fair"
+                />
+                <label for="rating-fair">Fair</label>
+              </div>
+              <div>
+                <input
+                  type="radio"
+                  id="rating-poor"
+                  name="rating"
+                  value="poor"
+                />
+                <label for="rating-poor">Poor</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="feedback-message">Your feedback</label>
+            <textarea
+              id="feedback-message"
+              name="message"
+              rows="6"
+              required
+            ></textarea>
+          </div>
+
+          <div>
+            <input
+              type="checkbox"
+              id="feedback-contact"
+              name="contact"
+              value="yes"
+            />
+            <label for="feedback-contact">
+              I'd like a Bloom Valley Nursery team member to follow up with me.
+            </label>
+          </div>
+
+          <button type="submit">Submit feedback</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="custom-order-heading">
+        <h2 id="custom-order-heading">Request a Custom Order</h2>
+        <p id="custom-order-description">
+          Looking for a specific plant, a custom arrangement, or a bulk order
+          for an event? Tell us what you have in mind and our team will get back
+          to you with options and a quote.
+        </p>
+        <form
+          name="custom-order-form"
+          method="post"
+          action="#"
+          class="rich-form"
+          aria-labelledby="custom-order-heading"
+          aria-describedby="custom-order-description"
+        >
+          <div class="form-section">
+            <h3 class="form-section-heading">Your contact info</h3>
+            <div class="field-grid">
+              <div>
+                <label for="order-name">Full name</label>
+                <input
+                  type="text"
+                  id="order-name"
+                  name="customer-name"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <div>
+                <label for="order-email">Email</label>
+                <input
+                  type="email"
+                  id="order-email"
+                  name="customer-email"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <div class="field-full">
+                <label for="order-phone">Phone</label>
+                <input
+                  type="tel"
+                  id="order-phone"
+                  name="customer-phone"
+                  autocomplete="tel"
+                  placeholder="(555) 123-4567"
+                />
+              </div>
+            </div>
+          </div>
+
+          <fieldset class="choice-group">
+            <legend>What type of order are you requesting?</legend>
+            <div class="choices">
+              <div>
+                <input
+                  type="radio"
+                  id="order-type-arrangement"
+                  name="order-type"
+                  value="custom-arrangement"
+                  required
+                />
+                <label for="order-type-arrangement"
+                  >Custom plant arrangement</label
+                >
+              </div>
+              <div>
+                <input
+                  type="radio"
+                  id="order-type-bulk"
+                  name="order-type"
+                  value="bulk"
+                />
+                <label for="order-type-bulk">Bulk order</label>
+              </div>
+              <div>
+                <input
+                  type="radio"
+                  id="order-type-event"
+                  name="order-type"
+                  value="event"
+                />
+                <label for="order-type-event">Event or wedding</label>
+              </div>
+              <div>
+                <input
+                  type="radio"
+                  id="order-type-gift"
+                  name="order-type"
+                  value="gift"
+                />
+                <label for="order-type-gift">Gift</label>
+              </div>
+              <div>
+                <input
+                  type="radio"
+                  id="order-type-other"
+                  name="order-type"
+                  value="other"
+                />
+                <label for="order-type-other">Other</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>Which products are you interested in?</legend>
+            <div class="choices">
+              <div>
+                <input
+                  type="checkbox"
+                  id="interest-trees"
+                  name="interest"
+                  value="trees"
+                />
+                <label for="interest-trees">Trees</label>
+              </div>
+              <div>
+                <input
+                  type="checkbox"
+                  id="interest-houseplants"
+                  name="interest"
+                  value="houseplants"
+                />
+                <label for="interest-houseplants">Houseplants</label>
+              </div>
+              <div>
+                <input
+                  type="checkbox"
+                  id="interest-succulents"
+                  name="interest"
+                  value="succulents"
+                />
+                <label for="interest-succulents">Succulents</label>
+              </div>
+              <div>
+                <input
+                  type="checkbox"
+                  id="interest-accessories"
+                  name="interest"
+                  value="accessories"
+                />
+                <label for="interest-accessories"
+                  >Garden accessories (pots, soil, watering cans,
+                  birdhouses)</label
+                >
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-section">
+            <h3 class="form-section-heading">Order specifics</h3>
+            <div class="field-grid field-grid-3">
+              <div>
+                <label for="order-quantity">Estimated quantity</label>
+                <input
+                  type="number"
+                  id="order-quantity"
+                  name="quantity"
+                  min="1"
+                  step="1"
+                  placeholder="e.g. 6"
+                />
+              </div>
+              <div>
+                <label for="order-budget">Budget (USD)</label>
+                <input
+                  type="number"
+                  id="order-budget"
+                  name="budget"
+                  min="0"
+                  step="1"
+                  placeholder="e.g. 250"
+                />
+              </div>
+              <div>
+                <label for="order-needed-by">Needed by</label>
+                <input type="date" id="order-needed-by" name="needed-by" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-heading">Your request</h3>
+            <div>
+              <label for="order-details">Order details</label>
+              <textarea
+                id="order-details"
+                name="details"
+                rows="6"
+                placeholder="Tell us about the plants, colors, sizes, or theme you have in mind."
+                required
+              ></textarea>
+            </div>
+            <div>
+              <input
+                type="checkbox"
+                id="order-delivery"
+                name="delivery"
+                value="yes"
+              />
+              <label for="order-delivery"
+                >I'd like delivery to my address.</label
+              >
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Submit request</button>
+            <button type="reset">Reset form</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer role="contentinfo" aria-label="Site footer">
+      <section aria-labelledby="footer-visit-heading">
+        <h2 id="footer-visit-heading">Visit us</h2>
+        <address>
+          Bloom Valley Nursery<br />
+          1428 Greenleaf Lane<br />
+          Willowbrook, OR 97123
+        </address>
+      </section>
+
+      <section aria-labelledby="footer-contact-heading">
+        <h2 id="footer-contact-heading">Get in touch</h2>
+        <ul>
+          <li>Phone: <a href="tel:+15035550142">(503) 555-0142</a></li>
+          <li>
+            Email:
+            <a href="mailto:hello@bloomvalleynursery.example"
+              >hello@bloomvalleynursery.example</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="footer-hours-heading">
+        <h2 id="footer-hours-heading">Business hours</h2>
+        <ul>
+          <li>Monday - Friday: 9:00 AM - 6:00 PM</li>
+          <li>Saturday - Sunday: 10:00 AM - 5:00 PM</li>
+        </ul>
+      </section>
+
+      <section
+        class="footer-newsletter"
+        aria-labelledby="footer-newsletter-heading"
+      >
+        <h2 id="footer-newsletter-heading">Stay in touch</h2>
+        <p>Join our newsletter for seasonal tips and special offers.</p>
+        <form
+          name="newsletter-form"
+          method="post"
+          action="#"
+          data-newsletter-form
+          aria-labelledby="footer-newsletter-heading"
+        >
+          <label for="footer-subscribe-email">Email address</label>
+          <input
+            type="email"
+            id="footer-subscribe-email"
+            name="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+          <button type="submit" data-newsletter-submit>Subscribe</button>
+        </form>
+      </section>
+
+      <p>&copy; 2026 Bloom Valley Nursery. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

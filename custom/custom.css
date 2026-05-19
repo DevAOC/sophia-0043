@@ -1,0 +1,359 @@
+/* =========================================================
+   Community page – testimonials, events, involvement
+   (mobile-first)
+   ========================================================= */
+
+section[aria-labelledby="community-intro-heading"] p {
+  font-size: 20px; /* body large */
+  color: var(--color-text-muted);
+  max-width: 65ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Testimonials ----------
+   Magazine-style rows: image on one side, quote on the other.
+   On wide screens the image and text alternate sides for rhythm.
+   On mobile each testimonial collapses to a stacked card. */
+
+section[aria-labelledby="testimonials-heading"] ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+section[aria-labelledby="testimonials-heading"] figure {
+  margin: 0;
+  background-color: var(--color-cream-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+section[aria-labelledby="testimonials-heading"] img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+section[aria-labelledby="testimonials-heading"] figcaption {
+  padding: var(--space-5);
+  background-color: var(--color-card);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--color-text);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+section[aria-labelledby="testimonials-heading"] blockquote {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+  position: relative;
+}
+
+section[aria-labelledby="testimonials-heading"] blockquote p {
+  margin: 0;
+  font-size: 16px; /* body */
+  font-style: italic;
+  color: var(--color-text);
+  position: relative;
+  padding-left: var(--space-5);
+}
+
+section[aria-labelledby="testimonials-heading"] blockquote p::before {
+  content: "\201C";
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--color-brick);
+  position: absolute;
+  left: 0;
+  top: -4px;
+}
+
+section[aria-labelledby="testimonials-heading"] blockquote footer {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 11px; /* captions */
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-mauve);
+  margin-top: auto;
+}
+
+/* ---------- Events table (mobile: stack as cards) ---------- */
+
+section[aria-labelledby="events-heading"] > p {
+  color: var(--color-text-muted);
+  max-width: 65ch;
+}
+
+section[aria-labelledby="events-heading"] table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+section[aria-labelledby="events-heading"] caption {
+  caption-side: top;
+  text-align: left;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--color-mauve);
+}
+
+/* Visually hide the header row on mobile; screen readers
+   still get the column context from scope="col". */
+section[aria-labelledby="events-heading"] thead {
+  display: none;
+}
+
+section[aria-labelledby="events-heading"] tbody,
+section[aria-labelledby="events-heading"] tbody tr {
+  display: block;
+}
+
+section[aria-labelledby="events-heading"] tbody tr {
+  background-color: var(--color-cream-soft);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+
+section[aria-labelledby="events-heading"] tbody td {
+  display: block;
+  padding: 0 0 var(--space-2);
+  border: none;
+  font-size: 16px;
+}
+
+section[aria-labelledby="events-heading"] tbody td:first-child {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-mauve);
+}
+
+section[aria-labelledby="events-heading"] tbody td:nth-child(2) {
+  font-family: var(--font-body);
+  font-weight: bold;
+  font-size: 16px; /* body strong */
+  color: var(--color-burgundy);
+}
+
+/* ---------- Community involvement & collaborations ---------- */
+
+section[aria-labelledby="community-involvement-heading"] ul,
+section[aria-labelledby="collaborations-heading"] ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+section[aria-labelledby="community-involvement-heading"] li,
+section[aria-labelledby="collaborations-heading"] li {
+  background-color: var(--color-cream-soft);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  border-top: 4px solid var(--color-olive);
+}
+
+section[aria-labelledby="collaborations-heading"] li {
+  border-top-color: var(--color-mauve);
+}
+
+section[aria-labelledby="community-involvement-heading"] h3,
+section[aria-labelledby="collaborations-heading"] h3 {
+  color: var(--color-burgundy);
+  font-family: var(--font-accent);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+  margin-bottom: var(--space-2);
+}
+
+section[aria-labelledby="community-involvement-heading"] p,
+section[aria-labelledby="collaborations-heading"] p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Share your story callout ---------- */
+
+section[aria-labelledby="share-story-heading"] {
+  background-color: var(--color-burgundy);
+  color: var(--color-text-on-dark);
+  text-align: center;
+}
+
+section[aria-labelledby="share-story-heading"] h2 {
+  color: var(--color-cream);
+}
+
+section[aria-labelledby="share-story-heading"] p {
+  color: var(--color-text-on-dark);
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 20px;
+}
+
+section[aria-labelledby="share-story-heading"] a {
+  color: var(--color-cream);
+  font-weight: bold;
+}
+
+section[aria-labelledby="share-story-heading"] a:hover {
+  color: #ffffff;
+}
+
+/* =========================================================
+   Tablet (>= 600px) — 2-column lists for the card grids
+   ========================================================= */
+
+@media (min-width: 600px) {
+  section[aria-labelledby="community-involvement-heading"] ul,
+  section[aria-labelledby="collaborations-heading"] ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+/* =========================================================
+   Tablet+ (>= 720px) — testimonials become side-by-side rows
+   with image and quote alternating sides on each entry.
+   ========================================================= */
+
+@media (min-width: 720px) {
+  section[aria-labelledby="testimonials-heading"] figure {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: stretch;
+  }
+
+  section[aria-labelledby="testimonials-heading"] li:nth-child(even) figure {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  section[aria-labelledby="testimonials-heading"] li:nth-child(even) img {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  section[aria-labelledby="testimonials-heading"] li:nth-child(even) figcaption {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  section[aria-labelledby="testimonials-heading"] img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  section[aria-labelledby="testimonials-heading"] figcaption {
+    padding: var(--space-6);
+  }
+}
+
+/* =========================================================
+   Tablet+ (>= 720px) — restore real events table
+   ========================================================= */
+
+@media (min-width: 720px) {
+  section[aria-labelledby="events-heading"] table {
+    background-color: var(--color-cream-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  section[aria-labelledby="events-heading"] thead {
+    display: table-header-group;
+    background-color: var(--color-burgundy);
+    color: var(--color-text-on-dark);
+  }
+
+  section[aria-labelledby="events-heading"] thead th {
+    font-family: var(--font-accent);
+    font-weight: normal;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-cream);
+    text-align: left;
+    padding: var(--space-4);
+    border: none;
+  }
+
+  section[aria-labelledby="events-heading"] tbody {
+    display: table-row-group;
+  }
+
+  section[aria-labelledby="events-heading"] tbody tr {
+    display: table-row;
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+
+  section[aria-labelledby="events-heading"] tbody tr:nth-child(even) td {
+    background-color: rgba(255, 255, 255, 0.5);
+  }
+
+  section[aria-labelledby="events-heading"] tbody td {
+    display: table-cell;
+    padding: var(--space-4);
+    vertical-align: top;
+    border-bottom: 1px solid rgba(121, 81, 94, 0.25);
+  }
+
+  section[aria-labelledby="events-heading"] tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  section[aria-labelledby="events-heading"] tbody td:first-child {
+    font-family: var(--font-body);
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--color-burgundy);
+    white-space: nowrap;
+  }
+
+  section[aria-labelledby="events-heading"] tbody td:nth-child(2) {
+    font-family: var(--font-body);
+    font-weight: bold;
+    font-size: 16px; /* body strong */
+    color: var(--color-text);
+  }
+}
+
+/* =========================================================
+   Desktop (>= 1024px) — extra breathing room around the quote
+   ========================================================= */
+
+@media (min-width: 1024px) {
+  section[aria-labelledby="testimonials-heading"] figcaption {
+    padding: var(--space-7);
+  }
+}

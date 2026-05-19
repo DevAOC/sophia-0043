@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="../app.css" />
+    <link rel="stylesheet" href="gallery.css" />
+    <script src="../app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header role="banner">
+      <a
+        href="../homepage/homepage.html"
+        aria-label="Bloom Valley Nursery — go to home"
+      >
+        <img src="../assets/images/logo.png" alt="Bloom Valley Nursery logo" />
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="../homepage/homepage.html">Home</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="../about-us/about-us.html">About us</a></li>
+          <li><a href="../custom/custom.html">Community</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section aria-labelledby="gallery-heading">
+        <h1 id="gallery-heading">Shop the Gallery</h1>
+        <p>Browse our trees, houseplants, and garden essentials.</p>
+
+        <ul class="categories">
+          <li>
+            <details id="category-trees" class="category" open>
+              <summary>
+                <img
+                  class="category-thumb"
+                  src="../assets/images/Client1_AppleTree.png"
+                  alt=""
+                />
+                <span class="category-name">Trees</span>
+                <span class="category-count">3 products</span>
+                <span class="category-chevron" aria-hidden="true"></span>
+              </summary>
+              <ul class="category-products">
+                <li>
+                  <article class="product">
+                    <figure>
+                      <img
+                        src="../assets/images/Client1_AppleTree.png"
+                        alt="Apple tree with ripe red apples"
+                      />
+                      <figcaption>Apple Tree</figcaption>
+                    </figure>
+                    <p>
+                      Hardy fruit tree that yields crisp, juicy apples each
+                      fall.
+                    </p>
+                    <button
+                      type="button"
+                      name="add-to-cart"
+                      value="Apple Tree"
+                      aria-label="Add Apple Tree to cart"
+                    >
+                      Add to cart
+                    </button>
+                  </article>
+                </li>
+                <li>
+                  <article class="product">
+                    <figure>
+                      <img
+                        src="../assets/images/Client1_BirchTree.png"
+                        alt="Birch tree with white bark"
+                      />
+                      <figcaption>Birch Tree</figcaption>
+                    </figure>
+                    <p>
+                      Elegant shade tree with striking white bark and golden
+                      autumn leaves.
+                    </p>
+                    <button
+                      type="button"
+                      name="add-to-cart"
+                      value="Birch Tree"
+                      aria-label="Add Birch Tree to cart"
+                    >
+                      Add to cart
+                    </button>
+                  </article>
+                </li>
+                <li>
+                  <article class="product">
+                    <figure>
+                      <img
+                        src="../assets/images/Client1_MapleTree.png"
+                        alt="Maple tree with red autumn leaves"
+                      />
+                      <figcaption>Maple Tree</figcaption>
+                    </figure>
+                    <p>
+                      Classic shade tree celebrated for its fiery red autumn
+                      display.
+                    </p>
+                    <button
+                      type="button"
+                      name="add-to-cart"
+                      value="Maple Tree"
+                      aria-label="Add Maple Tree to cart"
+                    >
+                      Add to cart
+                    </button>
+                  </article>
+                </li>
+              </ul>
+            </details>
+          </li>
+
+          <li>
+            <details id="category-house-plants" class="category">
+              <summary>
+                <img
+                  class="category-thumb"
+                  src="../assets/images/Client1_AloePlant.png"
+                  alt=""
+                />
+                <span class="category-name">House Plants</span>
+                <span class="category-count">3 products</span>
+                <span class="category-chevron" aria-hidden="true"></span>
+              </summary>
+              <ul class="category-products">
+                <li>
+                  <article class="product">
+                    <figure>
+                      <img
+                        src="../assets/images/Client1_AloePlant.png"
+                        alt="Aloe vera plant in a teal pot"
+                      />
+                      <figcaption>Aloe Vera Plant</figcaption>
+                    </figure>
+                    <p>
+                      Low-maintenance succulent with soothing gel and bright,
+                      spiky leaves.
+                    </p>
+                    <button
+                      type="button"
+                      name="add-to-cart"
+                      value="Aloe Vera Plant"
+                      aria-label="Add Aloe Vera Plant to cart"
+                    >
+                      Add to cart
+                    </button>
+                  </article>
+                </li>
+                <li>
+                  <article class="product">
+                    <figure>
+                      <img
+                        src="../assets/images/Client1_SpiderPlant.png"
+                        alt="Spider plant with green and white leaves"
+                      />
+                      <figcaption>Spider Plant</figcaption>
+                    </figure>
+                    <p>
+                      Easygoing indoor plant that purifies the air and thrives
+                      on indirect light.
+                    </p>
+                    <button
+                      type="button"
+                      name="add-to-cart"
+                      value="Spider Plant"
+                      aria-label="Add Spider Plant to cart"
+                    >
+                      Add to cart
+                    </button>
+                  </article>
+                </li>
+                <li>
+                  <article class="product">
+                    <figure>
+                      <img
+                        src="../assets/images/Client1_StringofPearls.png"
+                        alt="String of pearls plant in a hanging pot"
+                      />
+                      <figcaption>String of Pearls</figcaption>
+                    </figure>
+                    <p>
+                      Trailing succulent with bead-like leaves, perfect for
+                      hanging planters.
+                    </p>
+                    <button
+                      type="button"
+                      name="add-to-cart"
+                      value="String of Pearls"
+                      aria-label="Add String of Pearls to cart"
+                    >
+                      Add to cart
+                    </button>
+                  </article>
+                </li>
+              </ul>
+            </details>
+          </li>
+
+          <li>
+            <details id="category-garden-essentials" class="category">
+              <summary>
+                <img
+                  class="category-thumb"
+                  src="../assets/images/Client1_WateringCan.png"
+                  alt=""
+                />
+                <span class="category-name">Garden Essentials</span>
+                <span class="category-count">3 products</span>
+                <span class="category-chevron" aria-hidden="true"></span>
+              </summary>
+              <ul class="category-products">
+                <li>
+                  <article class="product">
+                    <figure>
+                      <img
+                        src="../assets/images/Client1_BirdHouse.png"
+                        alt="Light blue wooden birdhouse"
+                      />
+                      <figcaption>Birdhouse</figcaption>
+                    </figure>
+                    <p>
+                      Handcrafted wooden shelter that welcomes songbirds to your
+                      yard.
+                    </p>
+                    <button
+                      type="button"
+                      name="add-to-cart"
+                      value="Birdhouse"
+                      aria-label="Add Birdhouse to cart"
+                    >
+                      Add to cart
+                    </button>
+                  </article>
+                </li>
+                <li>
+                  <article class="product">
+                    <figure>
+                      <img
+                        src="../assets/images/Client1_PottingSoil.png"
+                        alt="Bag of potting soil with a hand trowel"
+                      />
+                      <figcaption>Potting Soil</figcaption>
+                    </figure>
+                    <p>
+                      All-purpose nutrient-rich mix for repotting and starting
+                      new plants.
+                    </p>
+                    <button
+                      type="button"
+                      name="add-to-cart"
+                      value="Potting Soil"
+                      aria-label="Add Potting Soil to cart"
+                    >
+                      Add to cart
+                    </button>
+                  </article>
+                </li>
+                <li>
+                  <article class="product">
+                    <figure>
+                      <img
+                        src="../assets/images/Client1_WateringCan.png"
+                        alt="Light blue metal watering can"
+                      />
+                      <figcaption>Watering Can</figcaption>
+                    </figure>
+                    <p>
+                      Durable metal can with a long spout for gentle, even
+                      watering.
+                    </p>
+                    <button
+                      type="button"
+                      name="add-to-cart"
+                      value="Watering Can"
+                      aria-label="Add Watering Can to cart"
+                    >
+                      Add to cart
+                    </button>
+                  </article>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+
+        <section class="cart-actions" aria-labelledby="cart-actions-heading">
+          <h2 id="cart-actions-heading">Your cart</h2>
+          <p>
+            Add items to your cart from the categories above, then open the
+            cart to review and check out.
+          </p>
+          <button
+            type="button"
+            data-view-cart
+            aria-haspopup="dialog"
+            aria-controls="cart-modal"
+          >
+            View cart (<span data-cart-count>0</span>)
+          </button>
+        </section>
+
+        <dialog
+          id="cart-modal"
+          class="cart-modal"
+          aria-labelledby="cart-modal-heading"
+          data-cart-modal
+        >
+          <div class="cart-modal-content">
+            <header class="cart-modal-header">
+              <h2 id="cart-modal-heading">Your cart</h2>
+              <button
+                type="button"
+                class="cart-modal-close"
+                data-cart-close
+                aria-label="Close cart"
+              >
+                &times;
+              </button>
+            </header>
+            <div class="cart-modal-body">
+              <ul
+                class="cart-modal-items"
+                data-cart-items
+                aria-live="polite"
+              ></ul>
+              <p class="cart-modal-empty" data-cart-empty>
+                Your cart is empty. Add a few plants or essentials to get
+                started.
+              </p>
+            </div>
+            <footer class="cart-modal-footer">
+              <button type="button" data-clear-cart>Clear cart</button>
+              <button type="button" data-process-order>Process order</button>
+            </footer>
+          </div>
+        </dialog>
+
+        <aside class="custom-order-callout" aria-label="Custom orders">
+          <p>
+            Looking for something special? Use our
+            <a href="../about-us/about-us.html#custom-order-heading"
+              >custom order form</a
+            >
+            to request a one-of-a-kind plant or arrangement.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <footer role="contentinfo" aria-label="Site footer">
+      <section aria-labelledby="footer-visit-heading">
+        <h2 id="footer-visit-heading">Visit us</h2>
+        <address>
+          Bloom Valley Nursery<br />
+          1428 Greenleaf Lane<br />
+          Willowbrook, OR 97123
+        </address>
+      </section>
+
+      <section aria-labelledby="footer-contact-heading">
+        <h2 id="footer-contact-heading">Get in touch</h2>
+        <ul>
+          <li>Phone: <a href="tel:+15035550142">(503) 555-0142</a></li>
+          <li>
+            Email:
+            <a href="mailto:hello@bloomvalleynursery.example"
+              >hello@bloomvalleynursery.example</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="footer-hours-heading">
+        <h2 id="footer-hours-heading">Business hours</h2>
+        <ul>
+          <li>Monday - Friday: 9:00 AM - 6:00 PM</li>
+          <li>Saturday - Sunday: 10:00 AM - 5:00 PM</li>
+        </ul>
+      </section>
+
+      <section
+        class="footer-newsletter"
+        aria-labelledby="footer-newsletter-heading"
+      >
+        <h2 id="footer-newsletter-heading">Stay in touch</h2>
+        <p>Join our newsletter for seasonal tips and special offers.</p>
+        <form
+          name="newsletter-form"
+          method="post"
+          action="#"
+          data-newsletter-form
+          aria-labelledby="footer-newsletter-heading"
+        >
+          <label for="footer-subscribe-email">Email address</label>
+          <input
+            type="email"
+            id="footer-subscribe-email"
+            name="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+          <button type="submit" data-newsletter-submit>Subscribe</button>
+        </form>
+      </section>
+
+      <p>&copy; 2026 Bloom Valley Nursery. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

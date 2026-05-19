@@ -1,0 +1,199 @@
+/* =========================================================
+   About Us page – contact details and forms (mobile-first)
+   ========================================================= */
+
+section[aria-labelledby="about-heading"] p {
+  font-size: 20px; /* body large */
+  color: var(--color-text-muted);
+  max-width: 65ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Contact + hours ---------- */
+
+section[aria-labelledby="contact-heading"] address {
+  font-style: normal;
+  display: grid;
+  gap: var(--space-3);
+  background-color: var(--color-cream-soft);
+  border-left: 4px solid var(--color-burgundy);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+}
+
+section[aria-labelledby="contact-heading"] address p {
+  margin: 0;
+}
+
+section[aria-labelledby="hours-heading"] ul {
+  display: grid;
+  gap: var(--space-2);
+}
+
+section[aria-labelledby="hours-heading"] li {
+  background-color: var(--color-cream-soft);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+/* ---------- Forms ---------- */
+
+section[aria-labelledby="feedback-heading"] > p,
+section[aria-labelledby="custom-order-heading"] > p {
+  color: var(--color-text-muted);
+  max-width: 65ch;
+}
+
+/* Plain forms (e.g. the feedback form) get a cream card wrapper. */
+form:not(.rich-form) {
+  background-color: var(--color-cream-soft);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid rgba(121, 81, 94, 0.25);
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"],
+form input[type="number"],
+form input[type="date"],
+form textarea {
+  background-color: var(--color-card);
+}
+
+/* Submit/reset buttons in the simpler feedback form. */
+form:not(.rich-form) > button[type="submit"],
+form:not(.rich-form) > button[type="reset"] {
+  width: 100%;
+}
+
+/* ---------- Rich form (custom-order) ---------- */
+
+.rich-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Each labelled chunk of the form sits in its own cream card so the
+   user can see how the questionnaire is organized at a glance. */
+.rich-form .form-section {
+  background-color: var(--color-cream-soft);
+  border: 1px solid rgba(121, 81, 94, 0.25);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Choice-group fieldsets share the same outer card treatment as the
+   form-section divs. (Legend styling is global — see app.css.) */
+.rich-form fieldset.choice-group {
+  border: 1px solid rgba(121, 81, 94, 0.25);
+  border-radius: var(--radius);
+}
+
+/* H3 section headings inside .form-section divs match the visual of
+   the global <legend> heading (both burgundy uppercase + underline). */
+.rich-form .form-section-heading {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-burgundy);
+  margin: 0 0 var(--space-2);
+  padding: 0 0 var(--space-2);
+  border-bottom: 2px solid var(--color-burgundy);
+  width: 100%;
+}
+
+/* ---------- Field grid (1 col mobile, 2 col tablet, 3 col optional) ---------- */
+
+.rich-form .field-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.rich-form .field-grid > .field-full {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Action row ---------- */
+
+.rich-form .form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rich-form .form-actions button {
+  width: 100%;
+}
+
+.rich-form .form-actions button[type="submit"] {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+}
+
+.rich-form .form-actions button[type="submit"]:hover,
+.rich-form .form-actions button[type="submit"]:focus {
+  background-color: var(--color-brick);
+  border-color: var(--color-brick);
+}
+
+/* =========================================================
+   Tablet+ (>= 600px)
+   ========================================================= */
+
+@media (min-width: 600px) {
+  section[aria-labelledby="contact-heading"] address {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  form:not(.rich-form) {
+    padding: var(--space-5);
+  }
+
+  form:not(.rich-form) > button[type="submit"],
+  form:not(.rich-form) > button[type="reset"] {
+    width: auto;
+    align-self: flex-start;
+    margin-right: var(--space-3);
+  }
+
+  .rich-form .form-section,
+  .rich-form fieldset.choice-group {
+    padding: var(--space-5);
+  }
+
+  .rich-form .field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .rich-form .form-actions {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .rich-form .form-actions button {
+    width: auto;
+  }
+}
+
+/* =========================================================
+   Desktop (>= 900px) — three-column 'specifics' row
+   ========================================================= */
+
+@media (min-width: 900px) {
+  .rich-form .field-grid.field-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

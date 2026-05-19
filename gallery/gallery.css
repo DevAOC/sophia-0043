@@ -1,0 +1,396 @@
+/* =========================================================
+   Gallery page – category collapsibles (mobile-first)
+
+   Each category is a native <details>/<summary> block. The
+   summary is always visible (image + name + count + chevron);
+   the body holds the product cards, revealed on click.
+   ========================================================= */
+
+section[aria-labelledby="gallery-heading"] > p {
+  font-size: 20px; /* body large */
+  max-width: 60ch;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+section[aria-labelledby="gallery-heading"] em {
+  font-style: italic;
+  color: var(--color-burgundy);
+}
+
+/* ---------- List of categories ---------- */
+
+.categories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ---------- A single category (collapsible) ---------- */
+
+.category {
+  background-color: var(--color-cream-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 150ms ease;
+}
+
+.category[open] {
+  box-shadow: var(--shadow-md);
+}
+
+/* When the page is navigated to a specific category anchor, highlight it. */
+.category:target {
+  outline: 2px solid var(--color-brick);
+  outline-offset: 2px;
+}
+
+.category summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  min-height: 64px;
+  transition: background-color 150ms ease;
+}
+
+/* Hide the default disclosure triangle across browsers. */
+.category summary::-webkit-details-marker {
+  display: none;
+}
+.category summary::marker {
+  display: none;
+  content: "";
+}
+
+.category summary:hover {
+  background-color: var(--color-cream);
+}
+
+.category summary:focus-visible {
+  outline: 2px solid var(--color-brick);
+  outline-offset: -2px;
+}
+
+.category-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--color-card);
+}
+
+.category-name {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--color-burgundy);
+  flex: 1;
+  letter-spacing: 0.3px;
+}
+
+.category-count {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 11px; /* captions */
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--color-mauve);
+  white-space: nowrap;
+}
+
+/* CSS-only chevron drawn from two borders, rotates when [open]. */
+.category-chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--color-burgundy);
+  border-bottom: 2px solid var(--color-burgundy);
+  transform: rotate(45deg);
+  transition: transform 200ms ease;
+  margin-right: var(--space-1);
+  flex-shrink: 0;
+}
+
+.category[open] .category-chevron {
+  transform: rotate(-135deg);
+}
+
+/* ---------- Product grid inside an open category ---------- */
+
+.category-products {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  border-top: 1px solid rgba(121, 81, 94, 0.2);
+  background-color: var(--color-card);
+}
+
+.category-products > li {
+  display: flex;
+}
+
+.product {
+  background-color: var(--color-cream-soft);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.product:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.product figure {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-card);
+}
+
+.product img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.product figcaption {
+  padding: var(--space-3);
+  background-color: var(--color-card);
+  color: var(--color-burgundy);
+  text-align: center;
+}
+
+.product p {
+  margin: 0;
+  flex: 1;
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.product button {
+  width: 100%;
+}
+
+/* ---------- Cart actions (View cart launcher) ---------- */
+
+.cart-actions {
+  margin-top: var(--space-5);
+  background-color: var(--color-cream-soft);
+  border: 1px solid rgba(121, 81, 94, 0.25);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.cart-actions > h2 {
+  margin-bottom: var(--space-2);
+}
+
+.cart-actions > p {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Cart modal ---------- */
+
+.cart-modal {
+  width: min(560px, 92vw);
+  max-height: min(80vh, 720px);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--color-card);
+  color: var(--color-text);
+  box-shadow: 0 20px 50px rgba(0, 35, 28, 0.25);
+}
+
+.cart-modal::backdrop {
+  background-color: rgba(0, 35, 28, 0.5);
+}
+
+.cart-modal-content {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.cart-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid rgba(121, 81, 94, 0.2);
+}
+
+.cart-modal-header > h2 {
+  margin: 0;
+}
+
+.cart-modal-close {
+  background-color: transparent;
+  color: var(--color-burgundy);
+  border-color: transparent;
+  padding: 0 var(--space-3);
+  font-size: 28px;
+  line-height: 1;
+  min-height: 36px;
+  min-width: 36px;
+}
+
+.cart-modal-close:hover,
+.cart-modal-close:focus {
+  background-color: var(--color-cream-soft);
+  border-color: var(--color-cream);
+  color: var(--color-burgundy);
+}
+
+.cart-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+}
+
+.cart-modal-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cart-modal-items > li {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-cream-soft);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cart-modal-item-quantity {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--color-mauve);
+  white-space: nowrap;
+}
+
+.cart-modal-empty {
+  margin: 0;
+  padding: var(--space-4) 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.cart-modal-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid rgba(121, 81, 94, 0.2);
+  background-color: var(--color-cream-soft);
+}
+
+.cart-modal-footer > button[data-clear-cart] {
+  background-color: transparent;
+  color: var(--color-olive);
+}
+
+.cart-modal-footer > button[data-clear-cart]:hover,
+.cart-modal-footer > button[data-clear-cart]:focus {
+  background-color: var(--color-cream);
+  color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+}
+
+@media (min-width: 600px) {
+  .cart-modal-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- Custom-order callout ---------- */
+
+.custom-order-callout {
+  margin-top: var(--space-5);
+  background-color: var(--color-burgundy);
+  color: var(--color-text-on-dark);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.custom-order-callout p {
+  margin: 0;
+  font-family: var(--font-accent);
+  font-size: 20px; /* body large */
+  color: var(--color-text-on-dark);
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.custom-order-callout a {
+  color: var(--color-cream);
+  font-weight: bold;
+}
+
+.custom-order-callout a:hover,
+.custom-order-callout a:focus {
+  color: #ffffff;
+}
+
+/* =========================================================
+   Tablet+ (>= 600px) — 2-column product grid inside categories
+   ========================================================= */
+
+@media (min-width: 600px) {
+  .category-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Product cards become uniform horizontally — reserve room for the
+     longest description so all "Add to cart" buttons line up. */
+  .product p {
+    min-height: calc(16px * 3 * 1.55);
+  }
+}
+
+/* =========================================================
+   Desktop (>= 900px) — 3-column product grid
+   ========================================================= */
+
+@media (min-width: 900px) {
+  .category-products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

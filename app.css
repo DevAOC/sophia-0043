@@ -1,0 +1,697 @@
+/* =========================================================
+   Bloom Valley Nursery – Shared styles (mobile-first)
+   Design tokens (color palette + typography) and base styles
+   used across every page of the site.
+
+   Authoring strategy:
+   - Base rules describe the mobile experience.
+   - `@media (min-width: 720px)` adds the tablet/desktop layer.
+   - `@media (min-width: 1024px)` adds large-screen polish.
+   ========================================================= */
+
+:root {
+  /* Color palette */
+  --color-burgundy: #790d1d;
+  --color-brick: #9d352e;
+  --color-olive: #4b4a1e;
+  --color-mauve: #79515e;
+  --color-cream: #e0d2bd;
+
+  /* Derived neutrals (kept within the palette family) */
+  --color-cream-soft: #f4ebdd;
+  --color-card: #ffffff;
+  --color-text: #00231c;
+  --color-text-muted: #4a564f;
+  --color-text-on-dark: #f4ebdd;
+
+  /* Font families */
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-accent: "Comfortaa", "Trebuchet MS", sans-serif;
+  --font-body: Calibri, "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+
+  /* Layout */
+  --max-width: 1100px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-sm: 0 1px 2px rgba(0, 35, 28, 0.08);
+  --shadow-md: 0 6px 18px rgba(0, 35, 28, 0.12);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+}
+
+/* ---------- Reset / base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- Accessibility: skip link ---------- */
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: var(--color-burgundy);
+  color: var(--color-cream);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-sm) 0;
+  transform: translateY(-110%);
+  transition: transform 150ms ease;
+  z-index: 100;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--color-cream);
+  outline-offset: 2px;
+}
+
+/* Visually hidden but available to assistive tech. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Typography scale ---------- */
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 30px; /* title large */
+  margin: 0 0 var(--space-4);
+  color: var(--color-burgundy);
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 25px; /* title */
+  margin: 0 0 var(--space-4);
+  color: var(--color-burgundy);
+  line-height: 1.25;
+}
+
+h3 {
+  font-family: var(--font-accent);
+  font-weight: normal;
+  font-size: 15px; /* subtitle */
+  margin: 0 0 var(--space-2);
+  color: var(--color-olive);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: 16px; /* body */
+  margin: 0 0 var(--space-4);
+}
+
+strong,
+b {
+  font-weight: bold;
+  font-size: 16px; /* body strong */
+}
+
+figcaption,
+caption,
+small {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 11px; /* captions */
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--color-mauve);
+}
+
+.lead {
+  font-family: var(--font-body);
+  font-size: 20px; /* body large */
+  color: var(--color-text);
+}
+
+/* ---------- Links ---------- */
+
+a {
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 120ms ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--color-brick);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-brick);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- Header & navigation (mobile-first) ---------- */
+
+body > header {
+  background-color: var(--color-burgundy);
+  color: var(--color-text-on-dark);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+
+body > header img {
+  height: 48px;
+  width: 48px;
+  /* The logo is dark brown line-art on a transparent background, which
+     disappears against the burgundy header. The cream circle creates the
+     contrast it needs without modifying the source image. */
+  background-color: var(--color-cream);
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 0 0 2px rgba(244, 235, 221, 0.35);
+}
+
+body > header a {
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+}
+
+body > header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+body > header nav a {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 16px;
+  padding: var(--space-2) var(--space-1);
+  border-bottom: 2px solid transparent;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+body > header nav a:hover,
+body > header nav a:focus {
+  color: var(--color-cream);
+  border-bottom-color: var(--color-cream);
+}
+
+body > header nav a[aria-current="page"] {
+  color: var(--color-cream);
+  border-bottom-color: var(--color-cream);
+}
+
+/* ---------- Main layout (mobile-first) ---------- */
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+main > section {
+  background-color: var(--color-card);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+/* The first section on each page acts as a hero / intro. */
+main > section:first-child {
+  background-color: transparent;
+  box-shadow: none;
+  padding: var(--space-3) 0 var(--space-2);
+  text-align: center;
+}
+
+main > section:first-child > p {
+  font-size: 20px; /* body large */
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Buttons ---------- */
+
+button,
+input[type="submit"],
+input[type="reset"] {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--color-text-on-dark);
+  background-color: var(--color-olive);
+  border: 2px solid var(--color-olive);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  min-height: 44px; /* WCAG target size */
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 80ms ease;
+}
+
+button:hover,
+button:focus,
+input[type="submit"]:hover,
+input[type="submit"]:focus {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button[type="reset"],
+input[type="reset"] {
+  background-color: transparent;
+  color: var(--color-olive);
+}
+
+button[type="reset"]:hover,
+input[type="reset"]:hover {
+  background-color: var(--color-cream);
+  color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+}
+
+/* ---------- Forms (shared) ---------- */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+form > div,
+.form-section > div,
+.field-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+label {
+  font-family: var(--font-body);
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+textarea {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-text);
+  background-color: var(--color-cream-soft);
+  border: 1px solid var(--color-mauve);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  width: 100%;
+  min-height: 44px; /* WCAG target size */
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--color-brick);
+  outline-offset: 1px;
+  border-color: var(--color-brick);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Fieldset keeps its DEFAULT block display so the browser renders
+   the legend correctly inside the fieldset's principal box. Applying
+   `display: flex` or `display: grid` here makes Chrome/Safari position
+   the legend OUTSIDE the box (above it, floating). Layout for the
+   choices lives on the .choices wrapper instead. */
+fieldset {
+  border: 1px solid var(--color-mauve);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  background-color: var(--color-cream-soft);
+}
+
+/* The legend is styled to look like an in-card section heading.
+   `float: left` + `width: 100%` lifts it out of the special browser
+   notch rendering so the fieldset border draws cleanly around it. */
+legend {
+  float: left;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-burgundy);
+  margin: 0 0 var(--space-3);
+  padding: 0 0 var(--space-2);
+  border-bottom: 2px solid var(--color-burgundy);
+}
+
+/* Clear the legend's float so the next sibling (the .choices wrapper
+   or any other content) starts on a fresh line beneath it. */
+legend + * {
+  clear: left;
+}
+
+/* ---------- Choice cards (radios / checkboxes) ---------- */
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.choices > div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-card);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.choices > div:hover {
+  border-color: var(--color-mauve);
+}
+
+.choices > div:has(input:checked) {
+  border-color: var(--color-burgundy);
+  background-color: var(--color-cream-soft);
+}
+
+.choices > div:has(input:focus-visible) {
+  outline: 2px solid var(--color-brick);
+  outline-offset: 2px;
+}
+
+.choices > div > label {
+  font-weight: normal; /* override the global bold label */
+  cursor: pointer;
+  flex: 1;
+  font-size: 16px;
+}
+
+/* Standalone (form-level) checkbox/radio rows keep the lighter inline look. */
+form > div:has(> input[type="checkbox"]),
+form > div:has(> input[type="radio"]),
+.form-section > div:has(> input[type="checkbox"]),
+.form-section > div:has(> input[type="radio"]) {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--color-burgundy);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Required-field indicators. Mark labels next to required text inputs
+   and the legends of fieldsets whose group contains a required input. */
+form > div:has(> input[required], > textarea[required]) > label::after,
+form .field-grid > div:has(> input[required], > textarea[required])
+  > label::after {
+  content: " *";
+  color: var(--color-brick);
+  font-weight: bold;
+}
+
+fieldset:has(input[required]) > legend::after {
+  content: " *";
+  color: var(--color-brick);
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+/* ---------- Footer (mobile-first) ---------- */
+
+body > footer {
+  background-color: var(--color-olive);
+  color: var(--color-text-on-dark);
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  margin-top: var(--space-6);
+}
+
+body > footer > section {
+  max-width: var(--max-width);
+  margin: 0 auto var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+}
+
+body > footer h2 {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 25px;
+  color: var(--color-cream);
+  margin-bottom: var(--space-2);
+}
+
+body > footer a {
+  color: var(--color-cream);
+}
+
+body > footer a:hover {
+  color: #ffffff;
+}
+
+body > footer address {
+  font-style: normal;
+  font-size: 16px;
+}
+
+body > footer ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+body > footer > p {
+  max-width: var(--max-width);
+  margin: var(--space-5) auto 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(244, 235, 221, 0.25);
+  font-size: 11px;
+  font-family: var(--font-display);
+  font-weight: bold;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  text-align: center;
+}
+
+/* ---------- Footer newsletter (Subscribe) ---------- */
+
+.footer-newsletter form {
+  gap: var(--space-2);
+}
+
+.footer-newsletter label {
+  color: var(--color-cream);
+  font-size: 16px;
+}
+
+.footer-newsletter input[type="email"] {
+  background-color: var(--color-cream-soft);
+  color: var(--color-text);
+  border-color: var(--color-cream);
+}
+
+/* The default olive button disappears against the olive footer, so
+   shift Subscribe (and any other future footer button) to the
+   burgundy/cream pairing already used elsewhere on the site. */
+body > footer button {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  color: var(--color-cream);
+  align-self: flex-start;
+}
+
+body > footer button:hover,
+body > footer button:focus {
+  background-color: var(--color-brick);
+  border-color: var(--color-brick);
+}
+
+/* =========================================================
+   Tablet (>= 720px)
+   ========================================================= */
+
+@media (min-width: 720px) {
+  body > header {
+    padding: var(--space-4) var(--space-6);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  body > header img {
+    height: 56px;
+    width: 56px;
+    padding: 6px;
+  }
+
+  body > header nav ul {
+    gap: var(--space-5);
+  }
+
+  main {
+    padding: var(--space-7) var(--space-5);
+    gap: var(--space-7);
+  }
+
+  main > section {
+    padding: var(--space-6);
+  }
+
+  main > section:first-child {
+    padding: var(--space-4) 0 var(--space-2);
+  }
+
+  /* Lay choice cards out in a responsive grid so the form doesn't
+     read as one tall column of pills on wider screens. */
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-2);
+  }
+
+  body > footer {
+    padding: var(--space-7) var(--space-5) var(--space-5);
+    margin-top: var(--space-7);
+  }
+}
+
+/* =========================================================
+   Desktop (>= 1024px) — lay footer sections side-by-side
+   ========================================================= */
+
+@media (min-width: 1024px) {
+  body > footer > section {
+    max-width: none;
+    margin: 0;
+  }
+
+  body > footer {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    row-gap: var(--space-5);
+    padding-left: max(
+      var(--space-5),
+      calc((100% - var(--max-width)) / 2)
+    );
+    padding-right: max(
+      var(--space-5),
+      calc((100% - var(--max-width)) / 2)
+    );
+  }
+
+  body > footer > p {
+    grid-column: 1 / -1;
+    margin-top: var(--space-3);
+  }
+}
+
+/* =========================================================
+   Reduced motion preference
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
